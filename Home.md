@@ -2,4 +2,4 @@
 
 ## 스터디 정리내용 
 
-* Berkley's Pacman
+* [Berkley's Pacman](./Pacman)
