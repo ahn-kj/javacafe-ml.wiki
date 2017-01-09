@@ -108,5 +108,29 @@ python pacman.py --layout testMaze --pacman GoWestAgent
 
 <img src="http://postfiles5.naver.net/MjAxNzAxMDlfMjM4/MDAxNDgzOTQ0MjIzMzI5.j_RA7wTP86504IzcHOzd_-N5Ss45ybnOFj02O8of9MIg.h8v5qjE2lWkXJ_6uLs_AiDuLwvrG6ANMdQxOnJlrhPEg.GIF.akj61300/pacman_simple_west.gif?type=w2" />
 
+위의 상황에서는 미로가 한줄로 되어있기 때문에 단순히 왼쪽으로만 움직이는 GoWestAgent 로도 해결이 됩니다.
+
+그러나 미로를 바꾸면 해결이 되지 않습니다. 
+
+```bash
+python pacman.py --layout tinyMaze --pacman GoWestAgent
+```
+
+<img src="http://postfiles7.naver.net/MjAxNzAxMDlfNzcg/MDAxNDgzOTQ1OTYxMjcx.26QF-3HmP3OlV9k1HbfDpIRq6CwVl8Zf2KofIw9YXOkg.ZIjBMnsX1waLUvkzprKonObqcG5H5HB1lp5DcpUp60og.GIF.akj61300/pacman_tiny_west.gif?type=w2" />
+
+위와 같이 팩맨은 멈추게 되는게 문제입니다. 이제 탐색 알고리즘들을 사용해 위와 같은 문제들을 해결해야 합니다.
+
+commands.txt 파일에는 모든 명령 코드들이 들어있으니 참조하면 좋을것 같습니다.
+
+## Question1: DFS알고리즘으로 정해진 위치에 Food 를 찾아라!
+
+첫번째 퀘스트는 DFS(깊이 우선 탐색) 알고리즘을 사용하여 정해진 위치에 있는 Food 를 찾는 것입니다.
+
+문제를 해결하기 위해서는 먼저 DFS  알고리즘을 이해해야합니다.
+
+DFS 알고리즘은 그래프 탐색 알고리즘 중 하나로 그래프에서 최대한 갈수 있는 데까지 가보는 알고리즘입니다.
+
+
+
 
 
