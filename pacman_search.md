@@ -116,7 +116,7 @@ python pacman.py --layout testMaze --pacman GoWestAgent
 python pacman.py --layout tinyMaze --pacman GoWestAgent
 ```
 
-<img src="http://postfiles7.naver.net/MjAxNzAxMDlfNzcg/MDAxNDgzOTQ1OTYxMjcx.26QF-3HmP3OlV9k1HbfDpIRq6CwVl8Zf2KofIw9YXOkg.ZIjBMnsX1waLUvkzprKonObqcG5H5HB1lp5DcpUp60og.GIF.akj61300/pacman_tiny_west.gif?type=w2" />
+<img src="http://postfiles7.naver.net/MjAxNzAxMDlfNzcg/MDAxNDgzOTQ1OTYxMjcx.26QF-3HmP3OlV9k1HbfDpIRq6CwVl8Zf2KofIw9YXOkg.ZIjBMnsX1waLUvkzprKonObqcG5H5HB1lp5DcpUp60og.GIF.akj61300/pacman_tiny_west.gif?type=w2" width="400px"/>
 
 위와 같이 팩맨은 멈추게 되는게 문제입니다. 이제 탐색 알고리즘들을 사용해 위와 같은 문제들을 해결해야 합니다.
 
@@ -130,6 +130,59 @@ commands.txt 파일에는 모든 명령 코드들이 들어있으니 참조하�
 
 DFS 알고리즘은 그래프 탐색 알고리즘 중 하나로 그래프에서 최대한 갈수 있는 데까지 가보는 알고리즘입니다.
 
+
+다음 링크에 상당히 자세하게 설명되어 있습니다.
+
+[http://blog.eairship.kr/268](http://blog.eairship.kr/268)
+
+DFS 알고리즘이 그래프에서 쓴다고 했으니 그래프라는게 어떤것인지도 이해할 필요가 있습니다.
+
+### 그래프
+
+그래프는 보통 다음 그림과 같은 형태를 가집니다.
+
+<img src="http://postfiles6.naver.net/MjAxNzAxMTBfMTQ1/MDAxNDg0MDExMTE2OTA4.8MB66bf2nxon7s3hzyfziFNOcgGVyCBQIQDGKnKRkm0g.4Lz6iQD-iwfY-ItdhMyLAGl7S5GeOcsK--2gVG7EQoMg.PNG.akj61300/graph_undirection.png?type=w2" width="600px" />
+
+그래프에 핵심 속성 두가지는 정점(Verticle, Node), 간선(Edge, line) 입니다. 여기서는 편하게 한글로 노드와 엣지로 구분 하겠습니다.
+
+|구성요소|설명|
+|:--|:--|
+|Node|노드는 위치를 나타냅니다. 그림에서 현재위치는 0 에 있습니다|
+|Edge|노드에서 다른 노드로 가기 위한 선입니다. 0번 노드는 1,4 번 노드로만 갈수 있습니다.|
+
+위에 있는 그래프는 방향이 없는 그래프입니다.
+방향이 있는 그래프는 엣지에 방향이 있으며 이런 경우에는 방향이 향하는 쪽으로만 움직일 수 있습니다.
+
+그래프의 구성요소를 알았으니 다음은 DFS 알고리즘을 이해해볼 차례입니다. 
+
+### DFS 알고리즘
+
+DFS 알고리즘은 트리 또는 그래프 데이터 구조를 탐색하거나 검색하기 위한 알고리즘 입니다.
+
+시작점으로 부터 방문 가능한 노드를 임의로 선택하고 더이상 갈곳이 없어 백트랙(기존 노드) 하기 전까지는 가능한 멀리까지 탐색하는 것이 특징입니다.
+
+탐색 스텝을 그림으로 보면 다음과 같습니다.
+
+<img src="http://postfiles4.naver.net/MjAxNzAxMTBfODIg/MDAxNDg0MDE0ODQ4OTc0.3i6lhy9jgYFiPl9USlvt3iBMMd30tFaVpo4M0YAUUI0g.7-WCtGny3-pZDiKQ9dDjMH2QAfJnslTNRJVCxRVFov0g.PNG.akj61300/graph_undirection_step.png?type=w2" width="600px" />
+
+|위치|설명|
+|:--:|:--|
+|0|최초 시작점은 0이고 방문 가능 노드는 4, 1 번 노드입니다.|
+|0|방문 가능 노드 4, 1 노드중 무작위로 하나를 선택하여 방문 합니다. 그림에서는 4번 노드를 선택했습니다.|
+|4|4번 노드에서는 0, 3 번 노드를 방문 가능합니다. 0번 노드는 이미 방문 했기 때문에 3번 노드를 방문합니다.|
+|3|3번 노드에서는 4, 1 번 노드 방문 가능하지만 4번은 이미 방문했기때문에 1번 노드로 방문합니다.|
+|1|1번 노드에서는 0, 6, 2 번 노드로 방문 가능합니다. 0번 노드는 방문했기 때문에 제외하고 6,2 번 노드중 무작위로 선택해 방문합니다. 그림에서는 6번을 선택했습니다.|
+|6|6번 노드는 1, 5, 7 노드에 방문이 가능합니다. 방문한 1번 노드를 제외하고 5, 7 번 노드중 무작위로 선택해 방문합니다. 그림에서는 5번을 선택했습니다.|
+|5|5번 노드에 방문 가능 노드는 6번 뿐입니다. 또 6번 노드는 이미 방문했기때문에 더이상 갈곳이 없는 셈이죠. 이런 경우 바로 전 노드인 5번으로 위치를 돌아가게 됩니다. 이것을 백트랙이라고 합니다.|
+|6|6번 노드의 방문 가능 노드인 5, 7 번 노드중 5번은 방문했으므로 7번 노드를 방문합니다.|
+|7|7번 노드에서도 갈곳이 없기 때문에 6번 노드로 백트랙하여 6번 노드로 갑니다.|
+|6|6번 노드에서도 이제 모든 곳을 방문했기 때문에 백트랙하여 1번 노드로 갑니다.|
+|1|방문 가능 노드 0, 6, 2 중 2번 노드만 방문하지 않았기 때문에 2번 노드를 방문합니다.|
+|2|모든 노드를 방문하였습니다.|
+
+그림을 보면 DFS 의 정체성인 최대한 멀리간다는 것을 느낄수  있습니다. 0번 노드에서 4번 방문후 1번을 방문해도 되는 것이니까요. 
+
+이제 DFS 알고리즘을 이해했으니 해당 내용을 프로젝트에 적용하는 일이 남았습니다.
 
 
 
