@@ -230,7 +230,30 @@ problem 에는 현재위치, 도착점 체크, 이동가능한 노드및 방향 
 |problem.isGoalState(problem.getStartState())|파라미터로 전달받은 위치가 목표위치(Goal) 인지 체크한다|
 |problem.getSuccessors(problem.getStartState())|파라미터로 전달받은 위치에서 이동 가능한 위치정보를 가져온다|
 
-의사코드는 다음과 같습니다.
+search.py 파일 depthFirstSearch 함수를 테스트하기 위해서는 터미널에서 다음과 같이 입력합니다.
+
+**작은맵에서 실행**
+
+```bash
+python pacman.py -l tinyMaze -p SearchAgent
+
+``` 
+
+**중간맵에서 실행**
+
+```bash
+python pacman.py -l mediumMaze -p SearchAgent
+
+``` 
+
+**큰맵에서 실행**
+
+```bash
+python pacman.py -l bigMaze -p SearchAgent
+
+``` 
+
+DFS 알고리즘을 이용한 의사코드는 다음과 같습니다.
 
 ```python
 visited = []
@@ -257,19 +280,7 @@ while(isGoal(현재위치) == False):
 다시 의사코드를 구성해보면 다음과 같습니다.
 
 ```python
-visited = []
-stack = Stack()
 
-visited.append((현재위치, 방향없음))
-
-while(isGoal(현재위치) == False): 
-	방문가능노드들 = 방문가능노드구하기(현재위치)
-	for 노드 in 방문가능노드들:
-		if(노드 not in visited):  
-			stack.push((노드, 방향))
-	(노드, 방향) = stack.pop()
-	현재위치 = (노드, 방향).노드
-	visited.append((현재위치, (노드, 방향).방향))
 
 ```
  
