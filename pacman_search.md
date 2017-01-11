@@ -183,9 +183,52 @@ DFS 알고리즘은 트리 또는 그래프 데이터 구조를 탐색하거나 
 
 이제 DFS 알고리즘을 이해했으니 해당 내용을 프로젝트에 적용하는 일이 남았습니다.
 
-### 팩맨 프로젝트에 DFS 알고리즘 적용
+### DFS 알고리즘을 프로그래밍으로 구현
 
 DFS 알고리즘을 프로그래밍 하기 위해서는 보통 자료구조중 하나인 Stack 을 이용합니다. Stack 자료구조는 입력과 출력의 순서가 서로 반대인 자료구조 입니다.
+
+TODO: 스택에 대한 설명과 스택이 왜 적합한지 설명
+
+
+### 팩맨 프로젝트에 DFS 알고리즘 적용
+
+팩맨 프로젝트에서 DFS 알고리즘을 구현해야하는 파일은 searcy.py 입니다.
+
+search.py 에 여러 함수중 
+
+```python
+def depthFirstSearch(problem):
+```
+
+부분을 찾아 구현하면 됩니다.
+
+depthFirstSearch 함수는 problem 을 파라미터로 넘겨 받습니다. 
+
+problem 에는 현재위치, 도착점 체크, 이동가능한 노드및 방향 등을 알수 있도록 되어있습니다. 해당 부분이 다음과 같이 주석으로 되어 있습니다.
+
+```python
+    Search the deepest nodes in the search tree first.
+
+    Your search algorithm needs to return a list of actions that reaches the
+    goal. Make sure to implement a graph search algorithm.
+
+    To get started, you might want to try some of these simple commands to
+    understand the search problem that is being passed in:
+
+    print "Start:", problem.getStartState()
+    print "Is the start a goal?", problem.isGoalState(problem.getStartState())
+    print "Start's successors:", problem.getSuccessors(problem.getStartState())
+    """
+    "*** YOUR CODE HERE ***"
+```
+
+주석이 영어지만 핵심은 다음과 같습니다.
+
+|코드|설명|
+|:--|:--|
+|problem.getStartState()|현재 위치정보를 가져온다|
+|problem.isGoalState(problem.getStartState())|파라미터로 전달받은 위치가 목표위치(Goal) 인지 체크한다|
+|problem.getSuccessors(problem.getStartState())|파라미터로 전달받은 위치에서 이동 가능한 위치정보를 가져온다|
 
 의사코드는 다음과 같습니다.
 
@@ -211,7 +254,7 @@ while(isGoal(현재위치) == False):
 
 때문에 노드위치와 함께 방향도 같이 저장해야 합니다.
 
-다시 의사코드를 다시 구성해보면 다음과 같습니다.
+다시 의사코드를 구성해보면 다음과 같습니다.
 
 ```python
 visited = []
